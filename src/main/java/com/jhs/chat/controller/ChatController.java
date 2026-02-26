@@ -1,5 +1,6 @@
 package com.jhs.chat.controller;
 
+import com.jhs.chat.dto.ChatMessageDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -13,8 +14,8 @@ public class ChatController {
 
     @MessageMapping("/send")
     @SendTo("/sub/messages")
-    public String sendMessage(String message){
-        log.info("Message : {}", message);
+    public ChatMessageDTO sendMessage(ChatMessageDTO message){
+        log.info("userId : {}, userName : {}, Content : {}, Time : {}", message.getUserId(), message.getUserName(), message.getContent(), message.getSentTime());
 
         return message;
     }
